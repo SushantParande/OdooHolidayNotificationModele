@@ -1,0 +1,19 @@
+<!-- hr_public_holiday_reminder/data/ir_cron.xml -->
+<odoo>
+    <data noupdate="1">
+        <record id="ir_cron_public_holiday_reminder" model="ir.cron">
+            <field name="name">Public Holiday Reminder</field>
+            <field name="model_id" ref="model_hr_public_holiday_reminder"/>
+            <field name="state">model</field>
+            <field name="function">run_cron</field>
+            <field name="args">()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+            <!-- Schedule at 09:00 server time by default; adjust as needed -->
+            <field name="nextcall"
+                eval="(DateTime.now().replace(hour=9, minute=0, second=0, microsecond=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+    </data>
+</odoo>

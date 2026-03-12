@@ -1,0 +1,20 @@
+<!-- hr_public_holiday_reminder/data/mail_template.xml -->
+<odoo>
+    <data>
+        <record id="mail_template_public_holiday_reminder" model="mail.template">
+            <field name="name">Public Holiday Reminder</field>
+            <field name="model_id" ref="base.model_res_company"/>
+            <field name="subject">Reminder: Public Holiday on ${object and ctx.get('target_date_str') or ''}</field>
+            <field name="body_html" type="html">
+                <![CDATA[
+                <p>Hello Team,</p>
+                <p>This is a reminder that the following public holiday(s) are scheduled for
+                <strong>${ctx.get('target_date_str')}</strong>:
+                <strong>${ctx.get('holiday_list_str')}</strong>.</p>
+                <p>Enjoy your day off!<br/>— HR</p>
+                ]]>
+            </field>
+            <field name="email_from">${(object and object.partner_id.email) or ''}</field>
+        </record>
+    </data>
+</odoo>
